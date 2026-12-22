@@ -1,0 +1,45 @@
+{
+  "delimiter": ",",
+  "records": 5,
+  "columns_count": 4,
+  "well_formed_records": 5,
+  "malformed_records": [],
+  "duplicate_headers": [],
+  "blank_header_indexes": [],
+  "exact_duplicate_records": 1,
+  "columns": [
+    {
+      "index": 0,
+      "name": "customer_id",
+      "missing": 0,
+      "nonempty_distinct": 4,
+      "likely_type": "text (leading-zero identifier candidate)"
+    },
+    {
+      "index": 1,
+      "name": "region",
+      "missing": 0,
+      "nonempty_distinct": 3,
+      "likely_type": "text"
+    },
+    {
+      "index": 2,
+      "name": "amount",
+      "missing": 2,
+      "nonempty_distinct": 3,
+      "likely_type": "text"
+    },
+    {
+      "index": 3,
+      "name": "note",
+      "missing": 2,
+      "nonempty_distinct": 3,
+      "likely_type": "text"
+    }
+  ],
+  "notes": [
+    "Column statistics exclude malformed records.",
+    "Record numbers start at 1 after the header, not physical line numbers.",
+    "Source values are never changed; types are suggestions only."
+  ]
+}
