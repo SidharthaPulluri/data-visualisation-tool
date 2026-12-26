@@ -232,6 +232,47 @@ def health() -> Any:
     return _json_response({"status": "ok"})
 
 
+PUBLIC_SITE_ORIGIN = "https://data-visualisation-tool.vercel.app"
+PUBLIC_PAGE_PATHS = (
+    "/",
+    "/guide",
+    "/chart-guide",
+    "/prepare",
+    "/database",
+    "/visualize",
+    "/static/featured-dashboard.html",
+)
+
+
+@app.get("/robots.txt")
+def robots_txt() -> Any:
+    body = "\n".join(
+        [
+            "User-agent: *",
+            "Allow: /",
+            "Disallow: /api/",
+            "",
+            f"Sitemap: {PUBLIC_SITE_ORIGIN}/sitemap.xml",
+            "",
+        ]
+    )
+    return app.response_class(body, mimetype="text/plain")
+
+
+@app.get("/sitemap.xml")
+def sitemap_xml() -> Any:
+    urls = "".join(
+        f"  <url><loc>{PUBLIC_SITE_ORIGIN}{path}</loc></url>\n" for path in PUBLIC_PAGE_PATHS
+    )
+    body = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls}"
+        "</urlset>\n"
+    )
+    return app.response_class(body, mimetype="application/xml")
+
+
 @app.post("/api/upload")
 def upload_dataset() -> Any:
     file = request.files.get("file")
