@@ -244,6 +244,16 @@ PUBLIC_PAGE_PATHS = (
 )
 
 
+GOOGLE_SITE_VERIFICATION_FILE = "googlea65a80141b781a5d.html"
+
+
+@app.get(f"/{GOOGLE_SITE_VERIFICATION_FILE}")
+def google_site_verification() -> Any:
+    return app.response_class(
+        f"google-site-verification: {GOOGLE_SITE_VERIFICATION_FILE}", mimetype="text/html"
+    )
+
+
 @app.get("/robots.txt")
 def robots_txt() -> Any:
     body = "\n".join(
