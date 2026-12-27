@@ -202,8 +202,7 @@ SECURITY_HEADERS = {
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "X-Frame-Options": "SAMEORIGIN",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-    # Report-only for now: browsers log what it would block without blocking it.
-    "Content-Security-Policy-Report-Only": (
+    "Content-Security-Policy": (
         "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
         "img-src 'self' data: blob:; frame-src 'self' data: blob:; connect-src 'self'; "
         "font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; "
